@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>carta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --font-pixel: 'Pixelify Sans', system-ui, sans-serif;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #eef2f6 50%, #e9edf2 100%);
+    --blue-soft: #dfe7ee;
+    --blue-light: #cfd8e3;
+    --blue-accent: #b8c7d9;
+    --text-main: #4a5568;
+    --text-soft: #6b7280;
+    --white-glass: rgba(255, 255, 255, 0.75);
+    --white-border: rgba(255, 255, 255, 0.6);
+    --shadow-soft: rgba(120, 140, 170, 0.25);
+    --shadow-strong: rgba(120, 140, 170, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-pixel);
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.window {
+    background: var(--white-glass);
+    backdrop-filter: blur(40px) saturate(140%);
+    border-radius: 20px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 30px 90px var(--shadow-soft);
+    animation: unfold 0.8s cubic-bezier(0.34,1.56,0.64,1);
+    border:1px solid var(--white-border);
+    position: relative;
+}
+
+@keyframes unfold {
+    from { opacity:0; transform:scale(0.95) translateY(30px); }
+    to { opacity:1; transform:scale(1) translateY(0); }
+}
+
+/* Imagen en lugar del emoji del corazón */
+.window::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-image: url('img/corazon.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 8px 20px var(--shadow-soft));
+}
+
+@keyframes heartbeat {
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.15);}
+    50%{transform:scale(1);}
+}
+
+.window-header {
+    display:flex;
+    align-items:center;
+    padding:16px 20px;
+    border-bottom:1px solid var(--blue-soft);
+}
+
+.window-controls {
+    display:flex;
+    gap:8px;
+}
+
+.control-btn { width:12px; height:12px; border-radius:50%; border:none; cursor:pointer; }
+.close { background: var(--blue-accent);}
+.minimize { background: var(--blue-light);}
+.maximize { background: var(--blue-soft);}
+
+.window-title {
+    flex:1;
+    text-align:center;
+    font-size:13px;
+    font-weight:500;
+    color: var(--text-soft);
+    letter-spacing:0.3px;
+    font-family: var(--font-pixel);
+}
+
+.letter-container { padding:50px 55px; }
+
+.letter-header {
+    text-align:center;
+    margin-bottom:35px;
+    padding-bottom:25px;
+    border-bottom:2px solid var(--blue-soft);
+}
+
+.letter-header h1 {
+    font-size:36px;
+    color: var(--text-main);
+    margin-bottom:12px;
+    font-weight:700;
+    letter-spacing:-0.5px;
+    font-family: var(--font-pixel);
+}
+
+.letter-header .date {
+    font-size:13px;
+    color: var(--text-soft);
+    font-style:italic;
+    font-weight:400;
+}
+
+.letter-content {
+    line-height:1.7;
+    color: var(--text-main);
+    font-size:17px;
+    font-family: var(--font-pixel);
+}
+
+.letter-content p { margin-bottom:22px; }
+
+.letter-content .greeting {
+    font-size:20px;
+    font-weight:600;
+    color: var(--text-main);
+    margin-bottom:28px;
+}
+
+/* Imagen dentro del texto */
+.letter-content img {
+    width: 30px;   /* tamaño fijo */
+    height: 30px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+/* Firma */
+.letter-content .signature img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.hearts {
+    text-align:center;
+    margin-top:25px;
+}
+
+.hearts img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    margin: 0 5px;
+}
+
+/* Imagen principal del mensaje */
+.emoji-img {
+    width: 160px;
+    max-width: 80%;
+    height: auto;
+    display: block;
+    margin: 0 auto 25px auto;
+}
+
+.btn {
+    font-family: var(--font-pixel);
+    background: var(--blue-accent);
+    color: var(--text-main);
+    border: none;
+    padding: 16px 40px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px var(--shadow-soft);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px var(--shadow-strong);
+}
+
+@keyframes pulse {
+    0%,100%{opacity:1;}
+    50%{opacity:0.7;}
+}
+
+@media (max-width:480px){
+    h1 { font-size: 36px; }
+    p { font-size: 16px; }
+    .emoji-img { width: 120px; margin-bottom: 20px; }
+    .letter-content img { width: 25px; height: 25px; }
+    .letter-content .signature img { width: 25px; height: 25px; }
+    .hearts img { width: 40px; height: 40px; }
+}
+
+</style>
+</head>
+<body>
+<div class="window">
+    <div class="window-header">
+        <div class="window-controls">
+            <button class="control-btn close"></button>
+            <button class="control-btn minimize"></button>
+            <button class="control-btn maximize"></button>
+        </div>
+        <div class="window-title">happycum.app</div>
+        <div style="width:60px;"></div>
+    </div>
+
+    <div class="letter-container">
+        <div class="letter-header">
+            <h1>Cartica a la focking Angels</h1>
+            <div class="date">25/12/2025</div>
+        </div>
+
+        <div class="letter-content">
+            <p class="greeting">
+                Para la creadora de Pinchilín: 
+            </p>
+
+            <p>
+                Feliz cum mi loca, sé que nuestros estudios son una mierda a nivel legal, pero la verdad es que no me arrepiento de haberlos realizado porque os he conocido.
+            </p>
+
+            <p>
+                Gracias por todos estos años de eskisos kuntenserven, te quiero muxo bebi. Por más años yendo a Nonasp cuando seamos ricas <3 y más gaticos llegando a tu vida
+            </p>
+
+            <p class="signature">
+                Te quiero muxo muxo,<br>
+Dunia            </p>
+        </div>
+
+        <div class="hearts">
+            <img src="img/kero.png" alt="Hearts">
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Sorpresa Para Ti 💌</title>
+
+    <!-- Fuente Pixelart -->
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
+
+    <style>
+    :root {
+        /* Fuente */
+        --font-pixel: 'Pixelify Sans', system-ui, sans-serif;
+
+        /* Fondos */
+        --bg-1: #f5f7fa;
+        --bg-2: #eef2f6;
+        --bg-3: #e9edf2;
+
+        /* Azules grisáceos */
+        --blue-soft: #dfe7ee;
+        --blue-light: #cfd8e3;
+        --blue-accent: #b8c7d9;
+
+        /* Textos */
+        --text-main: #4a5568;
+        --text-soft: #6b7280;
+
+        /* Blancos */
+        --white-glass: rgba(255, 255, 255, 0.75);
+        --white-border: rgba(255, 255, 255, 0.6);
+
+        /* Sombras */
+        --shadow-soft: rgba(120, 140, 170, 0.25);
+        --shadow-strong: rgba(120, 140, 170, 0.4);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: var(--font-pixel);
+        background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .window {
+        background: var(--white-glass);
+        backdrop-filter: blur(40px) saturate(140%);
+        border-radius: 20px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 30px 80px var(--shadow-soft);
+        animation: fadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: 1px solid var(--white-border);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95) translateY(20px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .window-header {
+        display: flex;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--blue-soft);
+    }
+
+    .window-controls {
+        display: flex;
+        gap: 8px;
+    }
+
+    .control-btn {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: none;
+        background: var(--blue-light);
+        cursor: pointer;
+    }
+
+    .window-title {
+        flex: 1;
+        text-align: center;
+        font-size: 13px;
+        font-family: var(--font-pixel);
+        color: var(--text-soft);
+        letter-spacing: 0.04em;
+        -webkit-font-smoothing: none;
+    }
+
+    .content {
+        padding: 40px 30px;
+        text-align: center;
+    }
+
+    /* Imagen de la carta */
+    .letter-img {
+        width: 300px;
+        max-width: 90%;
+        margin: 0 auto 40px;
+        display: block;
+        border-radius: 12px;
+    }
+
+    h2 {
+        font-family: var(--font-pixel);
+        font-size: 36px;
+        color: var(--text-main);
+        margin-bottom: 15px;
+        letter-spacing: 0.04em;
+        -webkit-font-smoothing: none;
+    }
+
+    p {
+        font-size: 17px;
+        color: var(--text-soft);
+        margin-bottom: 40px;
+        max-width: 450px;
+        margin-inline: auto;
+        line-height: 1.5;
+        font-family: var(--font-pixel);
+    }
+
+    .btn {
+        font-family: var(--font-pixel);
+        background: var(--blue-accent);
+        color: var(--text-main);
+        border: none;
+        padding: 16px 45px;
+        border-radius: 12px;
+        font-size: 15px;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px var(--shadow-soft);
+        -webkit-font-smoothing: none;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px var(--shadow-strong);
+    }
+
+    @media (max-width: 480px) {
+        h2 { font-size: 30px; }
+        p { font-size: 16px; }
+        .content { padding: 30px 20px; }
+    }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <div class="window-header">
+            <div class="window-controls">
+                <button class="control-btn close"></button>
+                <button class="control-btn minimize"></button>
+                <button class="control-btn maximize"></button>
+            </div>
+            <div class="window-title">happycum.app</div>
+            <div style="width: 60px;"></div>
+        </div>
+        
+        <div class="content">
+            <!-- Imagen de la carta -->
+            <img src="img/gatico.png" alt="Carta especial" class="letter-img">
+
+            <h2>Lessgo lesbiana</h2>
+            <p>Te he hexo una cartita</p>
+
+            <!-- Botón para navegar -->
+            <button type="button" class="btn" onclick="window.location.href='birthday_page3.html'">
+                Abrir Carta 
+            </button>
+        </div>
+    </div>
+</body>
+</html>
